@@ -498,7 +498,7 @@ const emailService = {
 		}
 
 		const domain = emailUtils.getDomain(accountRow.email);
-		const resendToken = resendTokens[domain];
+		const resendToken = domain === c.env.RESEND_DOMAIN ? c.env.RESEND_TOKEN : null;
 		const useCloudflareEmail = !!c.env.email;
 
 		//如果接收方存在站外邮箱，又没有发信服务
